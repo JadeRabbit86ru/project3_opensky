@@ -3,11 +3,11 @@
 import logging
 from typing import Any, Dict, List, Optional
 
-from db.connection import connect
 from psycopg2.extensions import connection
 from psycopg2.extras import RealDictCursor
 
 from config import DBConfig
+from db.connection import connect
 
 logger = logging.getLogger(__name__)
 

@@ -6,7 +6,7 @@
 
 import logging
 import os
-from typing import Dict, Any, List
+from typing import Any, Dict, List
 
 from api.nominatim import NominatimClient
 from api.opensky import OpenSkyClient
@@ -41,7 +41,9 @@ def print_report(db: DBManager, keyword: str = "RYR") -> None:
     all_planes = db.get_all_aeroplanes()
     print(f"\n--- Все воздушные суда (всего {len(all_planes)}, показаны первые 10) ---")
     for row in all_planes[:10]:
-        print(f"{(row['callsign'] or '-'):<12} | {row['icao24']:<8} | {row['country']:<15} | v = {_speed_text(row['velocity'])} м/с")
+        print(
+            f"{(row['callsign'] or '-'):<12} | {row['icao24']:<8} | {row['country']:<15} | v = {_speed_text(row['velocity'])} м/с"
+        )
 
     avg = db.get_avg_speed()
     print(f"\n--- Средняя скорость самолётов: {_speed_text(avg)} м/с ---")
